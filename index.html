@@ -1206,7 +1206,6 @@
       let subBadge = "";
       if (q.ep) subBadge = `Ep ${q.ep}`;
       else if (q.grammarTopic) subBadge = q.grammarTopic;
-      else if (q.metaTag) subBadge = q.metaTag;
 
       let inputHtml = "";
       if (q.type === "mc" || (q.options && q.options.length)) {
@@ -1256,6 +1255,7 @@
           <div class="font-black ${correct ? "text-[#1B5E3A]" : "text-[#8B2624]"}">
             ${isSubmitted ? (correct ? "✅ 答啱咗！" : "❌ 答錯咗") : "📌 標準答案"}
             ｜標準答案：<span class="underline">${escapeHtml(q.answer)}</span>
+            ${q.metaTag ? `<span class="ml-1.5 inline-block px-2 py-0.5 rounded-full bg-white/80 text-[#6B4A1B] font-bold">${escapeHtml(q.metaTag)}</span>` : ""}
           </div>
           <div class="text-[#4A3728] leading-relaxed">💡 ${escapeHtml(q.explanation || "")}</div>
         </div>
