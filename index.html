@@ -532,20 +532,20 @@
             <p class="text-xs text-[#7B6353] mt-0.5">已內嵌你的 YouTube Playlist；你亦可在下方為每一集貼上獨立 YouTube 影片連結，睇完即刻撳掣做對應練習！</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <a id="playlistExternalLink" href="https://www.youtube.com/playlist?list=PLZ6_WxFPBOv4" target="_blank" rel="noopener noreferrer"
+            <a id="playlistExternalLink" href="https://www.youtube.com/playlist?list=PLd8p1FU848YA" target="_blank" rel="noopener noreferrer"
                class="text-xs font-bold px-3.5 py-2 rounded-full bg-[#CC0000] text-white hover:opacity-90">↗ 在 YouTube 開啟清單</a>
             <button id="btnEditPlaylist" class="text-xs font-bold px-3.5 py-2 rounded-full border-2 border-[#E6D5C3] bg-white text-[#4A3728] hover:bg-[#FFF5E6] cursor-pointer">⚙️ 更改清單連結</button>
           </div>
         </div>
 
         <div id="playlistEditRow" class="hidden flex flex-col sm:flex-row gap-2 bg-[#FFF8EC] p-3 rounded-xl border border-[#E6D5C3]">
-          <input id="playlistUrlInput" type="text" value="https://www.youtube.com/playlist?list=PLZ6_WxFPBOv4" placeholder="貼上完整 YouTube Playlist 連結（包含 list=...）" class="flex-1 px-3 py-1.5 rounded-lg border border-[#D9C7B4] bg-white text-xs" />
+          <input id="playlistUrlInput" type="text" value="https://www.youtube.com/playlist?list=PLd8p1FU848YA" placeholder="貼上完整 YouTube Playlist 連結（包含 list=...）" class="flex-1 px-3 py-1.5 rounded-lg border border-[#D9C7B4] bg-white text-xs" />
           <button id="btnSavePlaylist" class="px-4 py-1.5 rounded-lg bg-[#4A3728] text-white text-xs font-bold cursor-pointer">儲存並更新播放器</button>
         </div>
 
         <div class="relative w-full aspect-video rounded-2xl overflow-hidden border-2 border-[#E6D5C3] bg-[#261E18]">
           <iframe id="playlistIframe"
-                  src="https://www.youtube.com/playlist?list=PLd8p1FU848YA"
+                  src="https://www.youtube.com/embed/videoseries?list=PLd8p1FU848YA"
                   title="S2 English Revision YouTube Playlist"
                   class="w-full h-full"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -824,7 +824,7 @@
     const STORAGE_KEYS = {
       mistakes: "creamCat_s2eng_mistakes_v1",
       videos: "creamCat_s2eng_videos_v2",
-      playlist: "creamCat_s2eng_playlist_v1"
+      playlist: "creamCat_s2eng_playlist_v2"
     };
 
     function safeGetStorage(key, fallback) {
@@ -859,7 +859,7 @@
       mistakes: safeGetStorage(STORAGE_KEYS.mistakes, {}), // keyed by q.id
       mistakeFilter: "all",
       savedVideos: safeGetStorage(STORAGE_KEYS.videos, {}),
-      playlistUrl: safeGetStorage(STORAGE_KEYS.playlist, "https://www.youtube.com/playlist?list=PLZ6_WxFPBOv4")
+      playlistUrl: safeGetStorage(STORAGE_KEYS.playlist, "https://www.youtube.com/playlist?list=PLd8p1FU848YA")
     };
 
     function showToast(msg) {
